@@ -16,11 +16,11 @@ echo.
 echo ====================================================================
 echo             STARTING INFRASTRUCTURE AND CENTRAL HUB
 echo ====================================================================
-echo Starting Dashboard Service and Embedded Kafka Broker (Port 8080 and 9092)...
-start "Aegis - Dashboard Service [Port 8080/9092]" cmd /k "mvnw spring-boot:run -pl dashboard-service"
+echo Starting Dashboard Service and Embedded Kafka Broker (Port 8085 and 9092)...
+start "Aegis - Dashboard Service [Port 8085/9092]" cmd /k "mvnw spring-boot:run -pl dashboard-service"
 
 echo Waiting 8 seconds for Kafka Broker and Central Hub to boot up...
-timeout /t 8 /nobreak > nul
+ping 127.0.0.1 -n 9 > nul
 
 echo.
 echo ====================================================================
@@ -39,7 +39,7 @@ start "Aegis - Notification Service [Port 8083]" cmd /k "mvnw spring-boot:run -p
 echo.
 echo ====================================================================
 echo  System initialized successfully!
-echo  Open your web browser at: http://localhost:8080
+echo  Open your web browser at: http://localhost:8085
 echo  Use the simulator to send events and view the live Kafka stream.
 echo ====================================================================
 pause

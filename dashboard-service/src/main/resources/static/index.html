@@ -745,6 +745,14 @@
                 </div>
 
                 <form id="simulator-form" onsubmit="submitTransaction(event)">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.8rem; margin-top: -0.25rem;">
+                        <a href="javascript:void(0)" onclick="fillDemoDetails()" style="font-size: 0.85rem; color: var(--cyber-blue); text-decoration: none; display: flex; align-items: center; gap: 0.35rem; transition: opacity 0.2s;" onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">
+                            <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i> Auto-fill Demo Details
+                        </a>
+                        <a href="javascript:void(0)" onclick="submitTransaction(event)" style="font-size: 0.85rem; color: var(--success); text-decoration: none; display: flex; align-items: center; gap: 0.35rem; transition: opacity 0.2s; font-weight: 600;" onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">
+                            <i data-lucide="send" style="width: 14px; height: 14px;"></i> Quick Inject
+                        </a>
+                    </div>
                     <div class="form-group-row">
                         <div class="form-group">
                             <label>Card Holder</label>
@@ -846,6 +854,33 @@
             document.getElementById('cardNumber').value = data.cardNumber;
             document.getElementById('location').value = data.location;
             document.getElementById('merchant').value = data.merchant;
+        }
+
+        const demoTransactions = [
+            { cardHolder: "Alexander Wright", amount: "124.50", cardNumber: "4532718293028172", location: "United States", merchant: "Best Buy Store" },
+            { cardHolder: "Olivia Bennet", amount: "15.99", cardNumber: "4111222233334444", location: "Canada", merchant: "Netflix Subscription" },
+            { cardHolder: "Marcus Aurelius", amount: "49.00", cardNumber: "3782822210009999", location: "Italy", merchant: "Colosseum Tour" },
+            { cardHolder: "Yuki Tanaka", amount: "2350.00", cardNumber: "5412750012345678", location: "Japan", merchant: "Tokyo Tech Imports" },
+            { cardHolder: "Emma Watson", amount: "1420.00", cardNumber: "4000123456789010", location: "France", merchant: "Paris Fashion Boutique" },
+            { cardHolder: "Carlos Silva", amount: "8.50", cardNumber: "4532718293028172", location: "Brazil", merchant: "Rio Cafe Bar" },
+            { cardHolder: "Helena Rostova", amount: "320.75", cardNumber: "3782822210009999", location: "Russia", merchant: "St. Petersburg Ballet" },
+            { cardHolder: "Rajesh Kumar", amount: "45.00", cardNumber: "4111222233334444", location: "India", merchant: "Taj Mahal Souvenirs" }
+        ];
+
+        function fillDemoDetails() {
+            document.querySelectorAll('.scenario-pill').forEach(el => el.classList.remove('active'));
+            const data = demoTransactions[Math.floor(Math.random() * demoTransactions.length)];
+            document.getElementById('cardHolder').value = data.cardHolder;
+            document.getElementById('amount').value = data.amount;
+            document.getElementById('cardNumber').value = data.cardNumber;
+            document.getElementById('location').value = data.location;
+            document.getElementById('merchant').value = data.merchant;
+            
+            const form = document.getElementById('simulator-form');
+            form.style.opacity = 0.5;
+            setTimeout(() => {
+                form.style.opacity = 1;
+            }, 100);
         }
 
         // Reset db database logs
